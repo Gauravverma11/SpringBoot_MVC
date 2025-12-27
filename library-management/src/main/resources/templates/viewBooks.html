@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <title>View Books</title>
+</head>
+<body>
+
+<h2>All Books</h2>
+
+<ul>
+    <li th:each="b : ${books}">
+        <b>ID:</b> <span th:text="${b.bookId}"></span><br>
+        <b>Name:</b> <span th:text="${b.bookName}"></span><br>
+        <b>Author:</b> <span th:text="${b.author}"></span><br>
+        <b>Price:</b> <span th:text="${b.price}"></span><br>
+
+        <a th:href="@{/editBook/{id}(id=${b.bookId})}">Edit</a>
+        |
+        <a th:href="@{/deleteBook/{id}(id=${b.bookId})}">Delete</a>
+
+        <hr>
+    </li>
+</ul>
+
+<br>
+<a href="/addBook">Add New Book</a> |
+<a href="/logout">Logout</a>
+
+</body>
+</html>
